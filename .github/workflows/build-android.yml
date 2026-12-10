@@ -1,0 +1,57 @@
+name: Build Android APK
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Briefcase
+        run: pip install briefcase
+
+      - name: Put the app code in place
+        run: |
+          mkdir -p src/pullbox
+          cp pullbox.py src/pullbox/pullbox_server.py
+          cp app.py __main__.py __init__.py src/pullbox/
+
+      - name: Create Android project
+        run: briefcase create android --no-input
+
+      - name: Build APK
+        run: briefcase build android --no-input
+
+      - name: Collect the APK
+        run: |
+          mkdir -p dist
+          APK=$(find build -name "*.apk" | head -1)
+          echo "Found: $APK"
+          cp "$APK" dist/Pullbox.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pullbox-apk
+          path: dist/Pullbox.apk
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Pullbox.apk
