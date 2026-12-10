@@ -1,0 +1,30 @@
+[build-system]
+requires = ["briefcase"]
+
+[tool.briefcase]
+project_name = "Pullbox"
+bundle = "io.github.pullbox"
+version = "1.0.0"
+url = "https://github.com/pullbox/pullbox"
+author = "Pullbox"
+author_email = "pullbox@example.com"
+
+[tool.briefcase.app.pullbox]
+formal_name = "Pullbox"
+description = "Download videos, audio and images, and pull lyrics from songs"
+sources = ["src/pullbox"]
+requires = [
+    "flask",
+    "requests",
+    "yt-dlp",
+]
+
+[tool.briefcase.app.pullbox.android]
+requires = [
+    "toga-android",
+]
+base_theme = "Theme.MaterialComponents.Light.DarkActionBar"
+build_gradle_dependencies = [
+    "com.google.android.material:material:1.12.0",
+    "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0",
+]
