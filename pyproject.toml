@@ -6,8 +6,10 @@ project_name = "Pullbox"
 bundle = "io.github.pullbox"
 version = "1.0.0"
 url = "https://github.com/pullbox/pullbox"
-author = "Pullbox"
-author_email = "pullbox@example.com"
+license = "MIT"
+authors = [
+    {name = "Pullbox", email = "pullbox@example.com"},
+]
 
 [tool.briefcase.app.pullbox]
 formal_name = "Pullbox"
